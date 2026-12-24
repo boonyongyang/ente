@@ -1,0 +1,1 @@
+- Fixed search for file names and captions with symbols like brackets or a plus sign.
