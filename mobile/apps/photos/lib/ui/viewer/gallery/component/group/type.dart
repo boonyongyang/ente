@@ -56,7 +56,7 @@ extension GroupTypeExtension on GroupType {
   String getTitle(BuildContext context, EnteFile file) {
     final date = file.galleryDateTime;
     if (this == GroupType.day) {
-      return _getDayTitle(context, date);
+      return dayTitleAt(context, date, wallClockNow());
     } else if (this == GroupType.week) {
       return _getWeekTitle(context, date);
     } else if (this == GroupType.year) {
@@ -104,14 +104,14 @@ extension GroupTypeExtension on GroupType {
     }
   }
 
-  String _getDayTitle(BuildContext context, DateTime date) {
-    final now = wallClockNow();
-    if (date.year == now.year && date.month == now.month) {
-      if (date.day == now.day) {
-        return context.strings.dayToday;
-      } else if (date.day == now.day - 1) {
-        return context.strings.dayYesterday;
-      }
+  @visibleForTesting
+  String dayTitleAt(BuildContext context, DateTime date, DateTime now) {
+    final day = DateTime.utc(date.year, date.month, date.day);
+    if (day == DateTime.utc(now.year, now.month, now.day)) {
+      return context.strings.dayToday;
+    }
+    if (day == DateTime.utc(now.year, now.month, now.day - 1)) {
+      return context.strings.dayYesterday;
     }
     if (date.year != now.year) {
       return DateFormat.yMMMEd(

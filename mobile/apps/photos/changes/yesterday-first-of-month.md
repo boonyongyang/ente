@@ -1,0 +1,1 @@
+- Fixed photos from the previous day not being labelled "Yesterday" on the 1st of a month.
